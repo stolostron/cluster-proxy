@@ -10,10 +10,10 @@ Cluster Proxy enables secure network connectivity between hub clusters and manag
 ## What is Cluster Proxy?
 
 Cluster Proxy is a pluggable addon for Open Cluster Management (OCM) built on the extensibility
-provided by [addon-framework](https://github.com/open-cluster-management-io/addon-framework) 
+provided by [addon-framework](https://github.com/open-cluster-management-io/addon-framework)
 that automates the installation of [apiserver-network-proxy](https://github.com/kubernetes-sigs/apiserver-network-proxy)
 on both hub cluster and managed clusters. The network proxy establishes
-reverse proxy tunnels from the managed cluster to the hub cluster, enabling 
+reverse proxy tunnels from the managed cluster to the hub cluster, enabling
 clients from the hub network to access services in the managed clusters'
 network even when all the clusters are isolated in different VPCs.
 
@@ -21,8 +21,8 @@ Cluster Proxy always deploys two components:
 
 - **Addon-Manager**: Manages the installation of proxy servers (proxy ingress)
   in the hub cluster.
-  
-- **Addon-Agent**: Manages the installation of proxy agents for each managed 
+
+- **Addon-Agent**: Manages the installation of proxy agents for each managed
   cluster.
 
 When service proxying is enabled, cluster-proxy also deploys:
@@ -70,7 +70,7 @@ ocm/cluster-proxy           <chart-version> <app-version> A Helm chart for Clust
 ```shell
 helm install \
     -n open-cluster-management-addon --create-namespace \
-    cluster-proxy ocm/cluster-proxy 
+    cluster-proxy ocm/cluster-proxy
 ```
 
 3. Verify the installation:
@@ -87,7 +87,7 @@ cluster-proxy-addon-manager-778f6d679f-9pndv   1/1     Running       0          
 ...
 ```
 
-4. The addon will be automatically installed to your registered clusters. 
+4. The addon will be automatically installed to your registered clusters.
    Verify the addon installation:
 
 ```shell
@@ -97,17 +97,17 @@ kubectl get managedclusteraddon -A | grep cluster-proxy
 Expected output:
 ```
 NAMESPACE         NAME                     AVAILABLE   DEGRADED   PROGRESSING
-<your cluster>    cluster-proxy            True                   
+<your cluster>    cluster-proxy            True
 ```
 
 ### Usage
 
-By default, the proxy servers are running in gRPC mode so the proxy clients 
+By default, the proxy servers are running in gRPC mode so the proxy clients
 are expected to proxy through the tunnels by the [konnectivity-client](https://github.com/kubernetes-sigs/apiserver-network-proxy#clients).
 Konnectivity is the underlying technique of Kubernetes' [egress-selector](https://kubernetes.io/docs/tasks/extend-kubernetes/setup-konnectivity/)
 feature and an example of konnectivity client is visible [here](https://github.com/open-cluster-management-io/cluster-proxy/tree/main/examples/test-client).
 
-In code, proxying to the managed cluster is simply a matter of overriding the 
+In code, proxying to the managed cluster is simply a matter of overriding the
 dialer of the Kubernetes client config object, e.g.:
 
 ```go
@@ -127,7 +127,7 @@ dialer of the Kubernetes client config object, e.g.:
   // The managed cluster's name.
   cfg.Host = clusterName
   // Override the default TCP dialer
-  cfg.Dial = tunnel.DialContext 
+  cfg.Dial = tunnel.DialContext
 ```
 
 #### HTTP service proxy and OIDC authentication
@@ -154,8 +154,8 @@ and certificate options.
 ### Performance
 
 The following table shows network bandwidth benchmarking results via [goben](https://github.com/udhos/goben)
-comparing direct connections with connections through Cluster-Proxy (Apiserver-Network-Proxy). 
-The proxying through the tunnel involves approximately 50% performance overhead, so it's recommended 
+comparing direct connections with connections through Cluster-Proxy (Apiserver-Network-Proxy).
+The proxying through the tunnel involves approximately 50% performance overhead, so it's recommended
 to avoid transferring data-intensive traffic over the proxy when possible.
 
 |  Bandwidth  |   Direct   | over Cluster-Proxy |
