@@ -59,7 +59,7 @@ The downstream fork contains commits that will never exist in upstream:
 This repo includes a git submodule for apiserver-network-proxy:
 
 ```
-third_party/apiserver-network-proxy → stolostron/apiserver-network-proxy (branch: v0.36.0-patch)
+third_party/apiserver-network-proxy → stolostron/apiserver-network-proxy (branch: v0.37.3-patch)
 ```
 
 This submodule is a **separate sync concern** -- it tracks a patched fork of the upstream
@@ -170,7 +170,7 @@ git checkout HEAD -- third_party/apiserver-network-proxy
 Then update the submodule to the correct version and branch:
 
 ```bash
-# Update .gitmodules if the apiserver-network-proxy branch has changed (e.g. v0.34.0-patch -> v0.36.0-patch)
+# Update .gitmodules if the apiserver-network-proxy branch has changed (e.g. v0.36.0-patch -> v0.37.3-patch)
 # Edit .gitmodules branch field, then:
 git submodule update --init --recursive --remote
 ```
