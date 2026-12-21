@@ -113,14 +113,14 @@ require (
 	go.uber.org/zap v1.27.0 // indirect
 	go.yaml.in/yaml/v2 v2.4.4 // indirect
 	go.yaml.in/yaml/v3 v3.0.5 // indirect
-	golang.org/x/crypto v0.60.0 // indirect
+	golang.org/x/crypto v0.62.0 // indirect
 	golang.org/x/crypto/openpgp v0.1.0-deprecated // indirect
-	golang.org/x/net v0.64.0 // indirect
-	golang.org/x/oauth2 v0.37.0 // indirect
+	golang.org/x/net v0.65.0 // indirect
+	golang.org/x/oauth2 v0.38.0 // indirect
 	golang.org/x/sync v0.25.0 // indirect
-	golang.org/x/sys v0.50.0 // indirect
-	golang.org/x/term v0.48.0 // indirect
-	golang.org/x/text v0.44.0 // indirect
+	golang.org/x/sys v0.51.0 // indirect
+	golang.org/x/term v0.49.0 // indirect
+	golang.org/x/text v0.45.0 // indirect
 	golang.org/x/time v0.16.0 // indirect
 	google.golang.org/genproto/googleapis/rpc v0.0.0-20260526163538-3dc84a4a5aaa // indirect
 	google.golang.org/grpc v1.83.2 // indirect
@@ -130,19 +130,19 @@ require (
 	gopkg.in/yaml.v2 v2.4.0 // indirect
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 	helm.sh/helm/v3 v3.20.2 // indirect
-	k8s.io/api v0.35.10 // indirect
-	k8s.io/apiextensions-apiserver v0.35.10 // indirect
-	k8s.io/apimachinery v0.36.6 // indirect
-	k8s.io/apiserver v0.35.10 // indirect
-	k8s.io/cli-runtime v0.35.10 // indirect
-	k8s.io/client-go v0.35.10 // indirect
-	k8s.io/component-base v0.35.10 // indirect
-	k8s.io/component-helpers v0.35.10 // indirect
+	k8s.io/api v0.35.12 // indirect
+	k8s.io/apiextensions-apiserver v0.35.12 // indirect
+	k8s.io/apimachinery v0.36.8 // indirect
+	k8s.io/apiserver v0.35.12 // indirect
+	k8s.io/cli-runtime v0.35.12 // indirect
+	k8s.io/client-go v0.35.12 // indirect
+	k8s.io/component-base v0.35.12 // indirect
+	k8s.io/component-helpers v0.35.12 // indirect
 	k8s.io/klog/v2 v2.140.0 // indirect
-	k8s.io/kube-aggregator v0.35.10 // indirect
+	k8s.io/kube-aggregator v0.35.12 // indirect
 	k8s.io/kube-openapi v0.0.0-20260319004828-5883c5ee87b9 // indirect
-	k8s.io/kubectl v0.35.10 // indirect
-	k8s.io/streaming v0.36.6 // indirect
+	k8s.io/kubectl v0.35.12 // indirect
+	k8s.io/streaming v0.36.8 // indirect
 	k8s.io/utils v0.0.0-20260210185600-b8788abfbbc2 // indirect
 	open-cluster-management.io/api v1.3.0 // indirect
 	open-cluster-management.io/cluster-proxy v0.7.0 // indirect
