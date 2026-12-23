@@ -64,7 +64,7 @@ jobs:
       - name: setup helm
         uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
         with:
-          version: v3.20.1
+          version: v4.3.3
       - name: test helm charts
         run: make test-helm
 
@@ -131,7 +131,7 @@ jobs:
       - name: setup helm
         uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
         with:
-          version: v3.20.1
+          version: v4.3.3
       - name: Install clusteradm
         run: |
           make -C hack/tools clusteradm
